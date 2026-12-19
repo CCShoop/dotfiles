@@ -28,6 +28,18 @@ link_into_path() {
     echo "Linked $dest -> $1"
 }
 
+# Git identity: ask for name and email when they aren't set yet
+if [[ -t 0 ]]; then
+    if [[ -z "$(git config --global user.name || true)" ]]; then
+        read -rp "Enter your name for git: " name
+        git config --global user.name "$name"
+    fi
+    if [[ -z "$(git config --global user.email || true)" ]]; then
+        read -rp "Enter your GitHub account email: " email
+        git config --global user.email "$email"
+    fi
+fi
+
 # GitHub SSH key: walk through creating one and adding it to GitHub, then move
 # this repo's remote from HTTPS to SSH. Skipped once SSH auth already works.
 github_ssh_ok() {
